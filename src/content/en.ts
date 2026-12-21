@@ -59,15 +59,14 @@ export const en: Content = {
   about: {
     title: "About me",
     paragraphs: [
-      "I am a third-year computer engineering student at CEUTEC, on a scholarship. I learn by building: every project on this page taught me something I did not know how to do.",
-      "I also provide technical support and work with SQL in point-of-sale systems. I want to make my career in software development.",
+      "I am a third-year computer engineering student at CEUTEC, on a scholarship. I work as a junior full stack developer at INVTECH in San Pedro Sula, Honduras, providing IT support and building websites, learning along the way.",
+      "I work with SQL Server, PostgreSQL and MySQL, focused on my career as a full stack developer.",
     ],
     languages: ["Native Spanish", "Advanced English"],
   },
   stack: {
-    title: "Tech stack",
+    title: "Stack I work with",
     navLabel: "Stack",
-    intro: "The technologies I use in my projects and at university.",
   },
   workStyle: {
     title: "How I work",

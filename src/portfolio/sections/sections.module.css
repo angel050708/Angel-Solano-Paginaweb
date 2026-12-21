@@ -28,8 +28,8 @@
   clip-path: inset(0 0 0 100%);
 }
 
-/* A la derecha y con texto largo, el título subiría hasta los controles fijos. */
-.stop[data-side="right"][data-dense] .annotation {
+/* Con texto largo, el título subiría hasta el menú y los controles fijos. */
+.stop[data-side][data-dense] .annotation {
   padding-top: 84px;
 }
 
@@ -277,7 +277,7 @@
     padding-top: 29svh;
   }
 
-  .stop[data-stop="servicios"] .annotation {
+  .stop:is([data-stop="servicios"], [data-stop="patio"]) .annotation {
     padding-top: 51svh;
   }
 
@@ -442,5 +442,14 @@
 
   :global([data-mode="static"]) .stop[data-side="right"] .annotation {
     order: 0;
+  }
+}
+
+/* Teléfonos bajos: el texto largo necesita un punto menos para caber entero. */
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  .stop[data-stop="patio"] .summary {
+    margin-top: 9px;
+    font-size: 16px;
+    line-height: 1.32;
   }
 }

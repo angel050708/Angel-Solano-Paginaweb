@@ -12,7 +12,7 @@ export type Content = {
   services: { title: string; items: TitledText[] };
   projects: Record<ProjectId, { name: string; summary: string }>;
   about: { title: string; paragraphs: string[]; languages: string[] };
-  stack: { title: string; navLabel: string; intro: string };
+  stack: { title: string; navLabel: string };
   workStyle: { title: string; items: TitledText[] };
   contact: { title: string; labels: Record<ContactId, string>; comingSoon: string };
   ui: {
@@ -90,15 +90,14 @@ export const es: Content = {
   about: {
     title: "Sobre mí",
     paragraphs: [
-      "Estoy en tercer año de Ingeniería en Informática en CEUTEC, con beca. Aprendo construyendo: cada proyecto de esta página me enseñó algo que no sabía hacer.",
-      "También doy soporte técnico y trabajo con SQL en sistemas de punto de venta. Quiero hacer mi carrera en el desarrollo de software.",
+      "Estoy en tercer año de Ingeniería en Informática en CEUTEC, becado. Trabajo como full stack developer junior en INVTECH, en San Pedro Sula, Honduras: doy soporte IT y creo páginas web, aprendiendo en el trayecto.",
+      "Trabajo con SQL Server, PostgreSQL y MySQL, enfocado en mi carrera como full stack developer.",
     ],
     languages: ["Español nativo", "Inglés avanzado"],
   },
   stack: {
-    title: "Stack tecnológico",
+    title: "Stack con el que trabajo",
     navLabel: "Stack",
-    intro: "Las tecnologías que uso en mis proyectos y en la universidad.",
   },
   workStyle: {
     title: "Cómo trabajo",

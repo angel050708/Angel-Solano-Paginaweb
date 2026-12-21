@@ -12,7 +12,6 @@ export function StackSection({ showDrawing }: { showDrawing: boolean }) {
     <section id="stack" className={styles.stop} data-stop="leyenda" data-side="left" data-dense tabIndex={-1}>
       <div className={styles.annotation} data-text>
         <h2 className={styles.title}>{stack.title}</h2>
-        <p className={styles.summary}>{stack.intro}</p>
         <ul className={styles.technologies}>
           {technologies.map((technology) => {
             const { path, color } = techIcons[technology];
