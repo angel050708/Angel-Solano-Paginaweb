@@ -9,19 +9,19 @@ export const en: Content = {
   role: "Junior full stack developer",
   location: "Tegucigalpa, Honduras",
   intro:
-    "I study computer engineering and build complete web applications, from the database to the screen.",
+    "Computer engineering student and junior full stack developer. Complete web applications, from the database to the screen.",
   description:
-    "I make websites and applications with user accounts, admin panels and real-time data. I work mostly with TypeScript, React, Next.js and PostgreSQL. I also provide technical support, on site and remotely.",
+    "I make websites and applications with user accounts, admin panels and real-time data. I work mostly with TypeScript/JavaScript, React, Next.js and PostgreSQL. I also provide technical support in IT.",
   services: {
     title: "What I do",
     items: [
       {
         title: "Websites",
-        text: "Informational and presentation sites that load fast and work well on a phone.",
+        text: "Informational and presentation sites, with responsive design and SEO optimization.",
       },
       {
         title: "Web applications",
-        text: "Portals, admin panels and management systems with users, permissions and a database.",
+        text: "Portals, admin panels and management systems with users, permissions and databases, plus ecommerce applications.",
       },
       {
         title: "Technical support",
@@ -66,13 +66,8 @@ export const en: Content = {
   },
   stack: {
     title: "Tech stack",
-    groups: {
-      interface: "Interface",
-      server: "Server",
-      data: "Data",
-      tools: "Tools",
-      basics: "Basic level",
-    },
+    navLabel: "Stack",
+    intro: "The technologies I use in my projects and at university.",
   },
   workStyle: {
     title: "How I work",
@@ -93,6 +88,8 @@ export const en: Content = {
   },
   ui: {
     switchLanguage: "Cambiar a español",
+    siteNavigation: "Main navigation",
+    projects: "Projects",
     showPlan: "View plan",
     showModel: "View in 3D",
     planNavigation: "Sections on the plan",

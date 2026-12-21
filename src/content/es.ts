@@ -1,4 +1,4 @@
-import type { ContactId, ProjectId, StackGroupId } from "./facts";
+import type { ContactId, ProjectId } from "./facts";
 
 type TitledText = { title: string; text: string };
 
@@ -12,11 +12,13 @@ export type Content = {
   services: { title: string; items: TitledText[] };
   projects: Record<ProjectId, { name: string; summary: string }>;
   about: { title: string; paragraphs: string[]; languages: string[] };
-  stack: { title: string; groups: Record<StackGroupId, string> };
+  stack: { title: string; navLabel: string; intro: string };
   workStyle: { title: string; items: TitledText[] };
   contact: { title: string; labels: Record<ContactId, string>; comingSoon: string };
   ui: {
     switchLanguage: string;
+    siteNavigation: string;
+    projects: string;
     showPlan: string;
     showModel: string;
     planNavigation: string;
@@ -38,19 +40,19 @@ export const es: Content = {
   role: "Desarrollador full stack junior",
   location: "Tegucigalpa, Honduras",
   intro:
-    "Estudio Ingeniería en Informática y construyo aplicaciones web completas, de la base de datos a la pantalla.",
+    "Estudio Ingeniería en Informática, Desarrollador full stack junior, aplicaciones web completas, de la base de datos a la pantalla.",
   description:
-    "Hago páginas web y aplicaciones con cuentas de usuario, paneles de administración y datos en tiempo real. Trabajo sobre todo con TypeScript, React, Next.js y PostgreSQL. También doy soporte técnico, en persona y de forma remota.",
+    "Hago páginas web y aplicaciones con cuentas de usuario, paneles de administración y datos en tiempo real. Trabajo sobre todo con TypeScript/JavaScript, React, Next.js y PostgreSQL. También doy soporte técnico en áreas de IT.",
   services: {
     title: "Lo que hago",
     items: [
       {
         title: "Páginas web",
-        text: "Sitios informativos y de presentación, rápidos y cómodos en el teléfono.",
+        text: "Sitios informativos y de presentación, con diseño responsive y optimización SEO.",
       },
       {
         title: "Aplicaciones web",
-        text: "Portales, paneles de administración y sistemas de gestión con usuarios, permisos y base de datos.",
+        text: "Portales, paneles de administración y sistemas de gestión con usuarios, permisos, bases de datos y aplicaciones ecommerce.",
       },
       {
         title: "Soporte técnico",
@@ -95,13 +97,8 @@ export const es: Content = {
   },
   stack: {
     title: "Stack tecnológico",
-    groups: {
-      interface: "Interfaz",
-      server: "Servidor",
-      data: "Datos",
-      tools: "Herramientas",
-      basics: "Nivel básico",
-    },
+    navLabel: "Stack",
+    intro: "Las tecnologías que uso en mis proyectos y en la universidad.",
   },
   workStyle: {
     title: "Cómo trabajo",
@@ -122,6 +119,8 @@ export const es: Content = {
   },
   ui: {
     switchLanguage: "Switch to English",
+    siteNavigation: "Navegación principal",
+    projects: "Proyectos",
     showPlan: "Ver plano",
     showModel: "Ver en 3D",
     planNavigation: "Secciones en el plano",

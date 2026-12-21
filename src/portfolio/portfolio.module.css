@@ -28,7 +28,7 @@
 
 /* El texto que acompaña a las paradas nocturnas no espera al cambio de tono general. */
 .plano :is([data-stop="flota"], [data-stop="academico"], [data-stop="patio"], [data-stop="leyenda"], [data-stop="notas"], [data-stop="noche"]),
-.plano[data-tone="night"] :is(.controls, .leader) {
+.plano[data-tone="night"] :is(.controls, .leader, .siteNav) {
   --text: var(--moonlight);
   --text-inverse: var(--night);
   --focus: var(--butter);
@@ -104,6 +104,41 @@
   gap: 18px;
   align-items: flex-start;
   color: var(--text);
+  /* En el teléfono ocupa todo el ancho: su hueco no debe tapar la navegación. */
+  pointer-events: none;
+}
+
+.controls > :not([inert]) {
+  pointer-events: auto;
+}
+
+.siteNav {
+  position: fixed;
+  z-index: 3;
+  top: 22px;
+  left: clamp(20px, 3vw, 44px);
+  display: flex;
+  gap: clamp(16px, 2vw, 30px);
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.siteNav a {
+  padding-block: 13px 8px;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+}
+
+.siteNav a[aria-current] {
+  border-color: currentColor;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .siteNav a:hover {
+    border-color: currentColor;
+  }
 }
 
 .viewToggle {
@@ -174,7 +209,7 @@
 }
 
 /* Sin escena no se sabe qué sección hay detrás: el botón se queda en la portada. */
-.plano[data-mode="static"] .controls {
+.plano[data-mode="static"] :is(.controls, .siteNav) {
   position: absolute;
 }
 
@@ -195,7 +230,25 @@
   color: var(--text);
 }
 
+@media (max-width: 900px) {
+  .siteNav {
+    transition: opacity 160ms ease;
+  }
+
+  .siteNav[data-at-cover="false"] {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 @media (max-width: 720px) {
+  .siteNav {
+    top: 14px;
+    left: 18px;
+    gap: 15px;
+    font-size: 15px;
+  }
+
   .controls {
     top: 14px;
     right: 14px;

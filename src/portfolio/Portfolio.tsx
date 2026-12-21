@@ -13,12 +13,13 @@ import { LanguageToggle } from "./LanguageToggle";
 import { MiniPlan } from "./plan2d/MiniPlan";
 import styles from "./portfolio.module.css";
 import { OverlayElements } from "./scene/overlayElements";
+import { SiteNav } from "./SiteNav";
 import { AboutSection } from "./sections/AboutSection";
 import { ClosingSection } from "./sections/ClosingSection";
 import { Hero } from "./sections/Hero";
-import { LegendSection } from "./sections/LegendSection";
 import { ProjectSection } from "./sections/ProjectSection";
 import { ServicesSection } from "./sections/ServicesSection";
+import { StackSection } from "./sections/StackSection";
 import { WorkStyleSection } from "./sections/WorkStyleSection";
 import { useSceneSupport } from "./useSceneSupport";
 
@@ -112,6 +113,7 @@ function House() {
           <span className={styles.roomTag} ref={attachRoomTag} />
         </div>
       )}
+      <SiteNav stop={stop} />
       {controls}
       <main className={styles.content}>
         <Hero showDrawing={!isScene} />
@@ -126,7 +128,7 @@ function House() {
           />
         ))}
         <AboutSection showDrawing={!isScene} />
-        <LegendSection showDrawing={!isScene} />
+        <StackSection showDrawing={!isScene} />
         <WorkStyleSection />
         <ClosingSection showDrawing={!isScene} />
       </main>

@@ -67,16 +67,32 @@ export const projects: ProjectFacts[] = [
   },
 ];
 
-export type StackGroupId = "interface" | "server" | "data" | "tools" | "basics";
+/** En orden: interfaz, servidor, datos, otros lenguajes y herramientas. Cada una lleva su logo en `techIcons.ts`. */
+export const technologies = [
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Tailwind",
+  "Bootstrap",
+  "Node.js",
+  "Express",
+  "NestJS",
+  "PHP",
+  "PostgreSQL",
+  "MySQL",
+  "SQL Server",
+  "SQLite",
+  "Prisma",
+  "Python",
+  "C++",
+  "Flutter",
+  "Git",
+  "GitHub",
+  "Docker",
+  "Claude Code",
+] as const;
 
-/** Cada nombre debe tener su trazo en `techIcons.ts`. */
-export const stackGroups: { id: StackGroupId; technologies: string[] }[] = [
-  {
-    id: "interface",
-    technologies: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind", "Bootstrap"],
-  },
-  { id: "server", technologies: ["Node.js", "Express", "NestJS", "PHP"] },
-  { id: "data", technologies: ["PostgreSQL", "MySQL", "SQL Server", "SQLite", "Prisma"] },
-  { id: "tools", technologies: ["Git", "GitHub", "Docker", "Claude Code"] },
-  { id: "basics", technologies: ["Python", "C++", "Angular", "Flutter"] },
-];
+export type Technology = (typeof technologies)[number];
