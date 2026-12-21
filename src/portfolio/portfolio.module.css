@@ -235,6 +235,11 @@
     transition: opacity 160ms ease;
   }
 
+  /* Aquí el menú solo se ve en la portada: el enlace a ella sobra. */
+  .siteNav a[href="#inicio"] {
+    display: none;
+  }
+
   .siteNav[data-at-cover="false"] {
     opacity: 0;
     visibility: hidden;

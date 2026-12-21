@@ -113,7 +113,8 @@ function House() {
           <span className={styles.roomTag} ref={attachRoomTag} />
         </div>
       )}
-      <SiteNav stop={stop} />
+      {/* Sin escena el menú no acompaña al scroll: se queda arriba, en la portada. */}
+      <SiteNav stop={isScene ? stop : "lamina"} />
       {controls}
       <main className={styles.content}>
         <Hero showDrawing={!isScene} />

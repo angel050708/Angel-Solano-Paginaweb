@@ -238,6 +238,27 @@
   }
 }
 
+.backToStart {
+  display: inline-block;
+  margin-top: 34px;
+  padding: 11px 16px 12px;
+  border: 2px solid currentColor;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .backToStart:hover {
+    background: var(--text);
+    color: var(--text-inverse);
+  }
+}
+
 .srOnly {
   position: absolute;
   width: 1px;
@@ -366,6 +387,10 @@
   .contacts {
     gap: 9px;
     margin-top: 20px;
+  }
+
+  .backToStart {
+    margin-top: 18px;
   }
 
   .footer {

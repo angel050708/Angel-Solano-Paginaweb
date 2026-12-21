@@ -27,7 +27,7 @@ function ContactList() {
 
 /** De noche, con el sable del estudio encendido: el lema y el contacto. */
 export function ClosingSection({ showDrawing }: { showDrawing: boolean }) {
-  const { contact, location } = useContent();
+  const { contact, location, ui } = useContent();
   return (
     <section className={styles.closing} data-stop="noche">
       <div id="contacto" className={styles.finale} tabIndex={-1}>
@@ -38,6 +38,9 @@ export function ClosingSection({ showDrawing }: { showDrawing: boolean }) {
             {person.motto}
           </p>
           <ContactList />
+          <a href="#inicio" className={styles.backToStart}>
+            {ui.backToStart}
+          </a>
         </div>
         {showDrawing && <PlanDrawing view={WHOLE_PLAN} colored={EVERY_ROOM} />}
         <footer className={styles.footer}>

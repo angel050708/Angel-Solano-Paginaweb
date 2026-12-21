@@ -4,6 +4,10 @@
   height: 118svh;
 }
 
+.hero:focus {
+  outline: none;
+}
+
 .sheet {
   --x0: var(--x0-landscape);
   --z0: var(--z0-landscape);

@@ -18,6 +18,8 @@ export type Content = {
   ui: {
     switchLanguage: string;
     siteNavigation: string;
+    home: string;
+    backToStart: string;
     projects: string;
     showPlan: string;
     showModel: string;
@@ -119,6 +121,8 @@ export const es: Content = {
   ui: {
     switchLanguage: "Switch to English",
     siteNavigation: "Navegación principal",
+    home: "Inicio",
+    backToStart: "Volver al inicio",
     projects: "Proyectos",
     showPlan: "Ver plano",
     showModel: "Ver en 3D",

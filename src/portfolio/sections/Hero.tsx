@@ -78,7 +78,7 @@ export function Hero({ showDrawing }: { showDrawing: boolean }) {
     </div>
   );
   return (
-    <section className={styles.hero} data-stop="lamina">
+    <section id="inicio" className={styles.hero} data-stop="lamina" tabIndex={-1}>
       <div className={styles.sheet} style={sheetStyle} data-sheet>
         {showDrawing ? drawing : <noscript>{drawing}</noscript>}
         <h1 className={styles.name} aria-label={person.name}>

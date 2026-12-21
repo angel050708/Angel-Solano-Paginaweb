@@ -88,6 +88,8 @@ export const en: Content = {
   ui: {
     switchLanguage: "Cambiar a español",
     siteNavigation: "Main navigation",
+    home: "Home",
+    backToStart: "Back to the start",
     projects: "Projects",
     showPlan: "View plan",
     showModel: "View in 3D",

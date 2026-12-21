@@ -9,6 +9,7 @@ const projectStops: StopId[] = projects.map(({ id }) => id);
 export function SiteNav({ stop }: { stop: StopId }) {
   const { about, contact, stack, ui } = useContent();
   const links: { anchor: string; label: string; stops: StopId[] }[] = [
+    { anchor: "inicio", label: ui.home, stops: ["lamina", "casa"] },
     { anchor: projects[0].id, label: ui.projects, stops: projectStops },
     { anchor: "stack", label: stack.navLabel, stops: ["leyenda"] },
     { anchor: "patio", label: about.title, stops: ["patio"] },
