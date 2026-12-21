@@ -1,0 +1,28 @@
+.page {
+  display: grid;
+  gap: 24px;
+  align-content: center;
+  justify-items: start;
+  min-height: 100svh;
+  padding: 6vw;
+  background: #dde5e1;
+  color: #1f2a6b;
+  font-family: var(--font-familjen), "Trebuchet MS", sans-serif;
+  font-size: 20px;
+}
+
+.page h1 {
+  max-width: 12ch;
+  font-size: clamp(44px, 9vw, 128px);
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+.page a {
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+
+.page div {
+  margin-top: 24px;
+}

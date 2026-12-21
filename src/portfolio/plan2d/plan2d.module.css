@@ -1,0 +1,74 @@
+.drawing {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  stroke: var(--line);
+}
+
+.lineOnly rect,
+.lineOnly ellipse {
+  fill: var(--surface);
+}
+
+.poche {
+  fill: var(--line);
+}
+
+.openWall {
+  fill: var(--surface);
+}
+
+.door {
+  fill: none;
+}
+
+.miniPlan {
+  width: 168px;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.miniPlan[inert] {
+  opacity: 0;
+}
+
+.miniPlan svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.miniPlan a rect {
+  fill: var(--orange);
+  fill-opacity: 0;
+  transition: fill-opacity 160ms ease;
+}
+
+.miniPlan a[aria-current] rect {
+  fill-opacity: 1;
+}
+
+.miniPlan a:focus-visible {
+  outline: none;
+}
+
+.miniPlan a:focus-visible rect {
+  fill-opacity: 0.45;
+  stroke: var(--focus);
+  stroke-width: 0.5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .miniPlan a:not([aria-current]):hover rect {
+    fill-opacity: 0.4;
+  }
+}
+
+.miniWalls {
+  fill: var(--text);
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .miniPlan {
+    width: 150px;
+  }
+}

@@ -1,0 +1,221 @@
+.plano {
+  --paper: #dde5e1;
+  --ink: #1f2a6b;
+  --orange: #ff7a1a;
+  --butter: #ffd15c;
+  --night: #141a45;
+  --moonlight: #e9eeff;
+
+  --surface: var(--paper);
+  --line: var(--ink);
+  --text: var(--ink);
+  --text-inverse: var(--paper);
+  --focus: var(--ink);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  position: relative;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-familjen), "Trebuchet MS", sans-serif;
+}
+
+.plano :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* El texto que acompaña a las paradas nocturnas no espera al cambio de tono general. */
+.plano :is([data-stop="flota"], [data-stop="academico"], [data-stop="patio"], [data-stop="leyenda"], [data-stop="notas"], [data-stop="noche"]),
+.plano[data-tone="night"] :is(.controls, .leader) {
+  --text: var(--moonlight);
+  --text-inverse: var(--night);
+  --focus: var(--butter);
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+}
+
+.stage > div:first-child {
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+.plano[data-ready="true"] .stage > div:first-child {
+  opacity: 1;
+}
+
+/* Cuando las letras 3D ya están en su sitio, el <h1> les cede el lugar sin salir del HTML. */
+.plano[data-mode="scene"][data-ready="true"] h1 {
+  opacity: 0;
+  transition: opacity 1ms 600ms;
+}
+
+.leader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--text);
+}
+
+.leader :is(polyline, circle) {
+  opacity: 0;
+}
+
+.leader polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.leader circle {
+  fill: var(--orange);
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: opacity 160ms ease;
+}
+
+.roomTag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 8px 13px 9px;
+  background: var(--butter);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.controls {
+  position: fixed;
+  z-index: 3;
+  top: 22px;
+  right: 26px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  color: var(--text);
+}
+
+.viewToggle {
+  padding: 11px 16px 12px;
+  border: 2px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.viewToggle:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .viewToggle:hover {
+    background: var(--text);
+    color: var(--text-inverse);
+  }
+}
+
+.languageToggle {
+  display: flex;
+  gap: 10px;
+  padding: 11px 13px 12px;
+  border: 2px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.languageOption {
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  opacity: 0.82;
+}
+
+.languageOption[data-current="true"] {
+  border-color: currentColor;
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .languageToggle:hover .languageOption {
+    opacity: 1;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Sin escena no se sabe qué sección hay detrás: el botón se queda en la portada. */
+.plano[data-mode="static"] .controls {
+  position: absolute;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.rising {
+  height: 225svh;
+}
+
+.plano[data-mode="static"] :is([data-stop="flota"], [data-stop="academico"], [data-stop="patio"], [data-stop="leyenda"], [data-stop="notas"], [data-stop="noche"]) {
+  --surface: var(--night);
+  --line: #9fb0f5;
+
+  background: var(--night);
+  color: var(--text);
+}
+
+@media (max-width: 720px) {
+  .controls {
+    top: 14px;
+    right: 14px;
+    left: 18px;
+    gap: 12px;
+  }
+
+  .viewToggle {
+    margin-right: auto;
+    padding: 11px 12px 12px;
+  }
+
+  .viewToggle[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+
+  .languageToggle {
+    order: 1;
+    gap: 7px;
+    padding-inline: 9px;
+  }
+}

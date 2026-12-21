@@ -1,0 +1,255 @@
+/* La lámina usa metros como unidad (--u). La cámara 3D repite la misma cuenta en house/layout.ts. */
+
+.hero {
+  height: 118svh;
+}
+
+.sheet {
+  --x0: var(--x0-landscape);
+  --z0: var(--z0-landscape);
+  --sheet-width: var(--sheet-width-landscape);
+  --sheet-height: var(--sheet-height-landscape);
+  --name-size: var(--name-size-landscape);
+  --margin-x: var(--margin-x-landscape);
+  --margin-top: var(--margin-top-landscape);
+  --margin-bottom: var(--margin-bottom-landscape);
+
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  container-type: size;
+}
+
+.sheet > * {
+  --u: min(
+    (100cqw - 2 * var(--margin-x)) / var(--sheet-width),
+    (100cqh - var(--margin-top) - var(--margin-bottom)) / var(--sheet-height)
+  );
+  --left: calc((100cqw - var(--sheet-width) * var(--u)) / 2);
+}
+
+.name {
+  font-size: calc(var(--name-size) * var(--u));
+  font-weight: 700;
+  font-kerning: none;
+  letter-spacing: var(--name-tracking);
+  line-height: 0;
+  animation: ink-in 1000ms var(--ease-in-out) both;
+}
+
+.word {
+  --word-x: var(--word-x-landscape);
+  --word-z: var(--word-z-landscape);
+
+  position: absolute;
+  left: calc(var(--left) + (var(--word-x) - var(--x0)) * var(--u));
+  /* Con line-height 0 la línea base cae 0.4em por debajo del centro de la caja. */
+  top: calc(var(--margin-top) + (var(--word-z) - var(--z0)) * var(--u) - 0.4em);
+  white-space: nowrap;
+}
+
+@keyframes ink-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.name {
+  position: absolute;
+  inset: 0;
+}
+
+.role {
+  --word-x: var(--word-x-landscape);
+  --word-z: var(--word-z-landscape);
+
+  position: absolute;
+  left: calc(var(--left) + (var(--word-x) - var(--x0)) * var(--u));
+  top: calc(var(--margin-top) + (var(--word-z) - var(--z0)) * var(--u));
+  padding-inline: 0.7em;
+  background: var(--surface);
+  font-size: clamp(17px, calc(0.4 * var(--u)), 26px);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+/* Sin escena 3D, la cota del nombre la dibuja el propio rótulo. */
+:global([data-mode="static"]) .role {
+  display: flex;
+  gap: 0.7em;
+  align-items: center;
+  width: calc((var(--sheet-width)) * var(--u));
+  padding: 0;
+  background: none;
+}
+
+:global([data-mode="static"]) .role::before,
+:global([data-mode="static"]) .role::after {
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.dimensions span,
+.roomLabels a {
+  position: absolute;
+  left: calc(var(--left) + (var(--x) - var(--x0)) * var(--u));
+  top: calc(var(--margin-top) + (var(--z) - var(--z0)) * var(--u));
+  background: var(--surface);
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.dimensions span {
+  padding-inline: 0.5em;
+  font-size: clamp(12px, calc(0.26 * var(--u)), 16px);
+  font-variant-numeric: tabular-nums;
+}
+
+.roomLabels a {
+  padding: 0.28em 0.5em;
+  font-size: clamp(13px, calc(0.29 * var(--u)), 18px);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.roomLabels a:focus-visible {
+  background: var(--butter);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .roomLabels a:hover {
+    background: var(--butter);
+  }
+}
+
+.note {
+  position: absolute;
+  left: var(--left);
+  top: calc(var(--margin-top) + 0.4 * var(--u));
+  width: calc(5.1 * var(--u));
+}
+
+.intro {
+  font-size: clamp(16px, calc(0.375 * var(--u)), 26px);
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.description {
+  margin-top: 1em;
+  font-size: clamp(14px, calc(0.335 * var(--u)), 22px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.location {
+  margin-top: 1.2em;
+  font-weight: 600;
+  font-size: clamp(14px, calc(0.28 * var(--u)), 18px);
+}
+
+.plan {
+  position: absolute;
+  left: calc(var(--left) + (var(--x) - var(--x0)) * var(--u));
+  top: calc(var(--margin-top) + (var(--z) - var(--z0)) * var(--u));
+  width: calc(var(--plan-width) * var(--u));
+}
+
+/* Los rótulos entran cuando el plano ya está trazado y se van apenas la hoja se inclina. */
+.role,
+.dimensions,
+.roomLabels,
+.note {
+  transition: opacity 220ms var(--ease-out);
+}
+
+.roomLabels,
+.dimensions {
+  animation: appear 500ms 2300ms var(--ease-out) backwards;
+}
+
+.role,
+.note {
+  animation: appear 600ms 700ms var(--ease-out) backwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero[data-active="false"] :is(.role, .dimensions, .roomLabels, .note) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .sheet {
+    --x0: var(--x0-portrait);
+    --z0: var(--z0-portrait);
+    --sheet-width: var(--sheet-width-portrait);
+    --sheet-height: var(--sheet-height-portrait);
+    --name-size: var(--name-size-portrait);
+    --margin-x: var(--margin-x-portrait);
+    --margin-top: var(--margin-top-portrait);
+    --margin-bottom: var(--margin-bottom-portrait);
+  }
+
+  .word,
+  .role {
+    --word-x: var(--word-x-portrait);
+    --word-z: var(--word-z-portrait);
+  }
+
+  .note {
+    top: auto;
+    bottom: 26px;
+    left: var(--margin-x);
+    width: min(calc(100cqw - 2 * var(--margin-x)), 44ch);
+  }
+
+  .intro {
+    font-size: clamp(17px, 4.7cqw, 24px);
+  }
+
+  .description {
+    margin-top: 0.7em;
+    font-size: clamp(15px, 4cqw, 19px);
+    line-height: 1.4;
+  }
+
+  .location {
+    margin-top: 0.8em;
+    font-size: 15px;
+  }
+
+  .dimensions,
+  .roomLabels {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: 100svh;
+  }
+
+  .name,
+  .role,
+  .note,
+  .dimensions,
+  .roomLabels {
+    animation: none;
+  }
+}

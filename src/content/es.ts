@@ -1,0 +1,135 @@
+import type { ContactId, ProjectId, StackGroupId } from "./facts";
+
+type TitledText = { title: string; text: string };
+
+/** Forma que deben cumplir todos los idiomas. */
+export type Content = {
+  meta: { title: string; description: string };
+  role: string;
+  location: string;
+  intro: string;
+  description: string;
+  services: { title: string; items: TitledText[] };
+  projects: Record<ProjectId, { name: string; summary: string }>;
+  about: { title: string; paragraphs: string[]; languages: string[] };
+  stack: { title: string; groups: Record<StackGroupId, string> };
+  workStyle: { title: string; items: TitledText[] };
+  contact: { title: string; labels: Record<ContactId, string>; comingSoon: string };
+  ui: {
+    switchLanguage: string;
+    showPlan: string;
+    showModel: string;
+    planNavigation: string;
+    houseNavigation: string;
+    underConstruction: string;
+    technologies: string;
+    languages: string;
+    viewCode: string;
+    viewDemo: string;
+  };
+};
+
+export const es: Content = {
+  meta: {
+    title: "Angel Solano, desarrollador full stack junior",
+    description:
+      "Portafolio de Angel Solano, estudiante de Ingeniería en Informática en Honduras. Páginas web y aplicaciones completas, de la base de datos a la pantalla.",
+  },
+  role: "Desarrollador full stack junior",
+  location: "Tegucigalpa, Honduras",
+  intro:
+    "Estudio Ingeniería en Informática y construyo aplicaciones web completas, de la base de datos a la pantalla.",
+  description:
+    "Hago páginas web y aplicaciones con cuentas de usuario, paneles de administración y datos en tiempo real. Trabajo sobre todo con TypeScript, React, Next.js y PostgreSQL. También doy soporte técnico, en persona y de forma remota.",
+  services: {
+    title: "Lo que hago",
+    items: [
+      {
+        title: "Páginas web",
+        text: "Sitios informativos y de presentación, rápidos y cómodos en el teléfono.",
+      },
+      {
+        title: "Aplicaciones web",
+        text: "Portales, paneles de administración y sistemas de gestión con usuarios, permisos y base de datos.",
+      },
+      {
+        title: "Soporte técnico",
+        text: "Diagnóstico y reparación de equipos, configuración de dispositivos y asistencia remota.",
+      },
+    ],
+  },
+  projects: {
+    roomify: {
+      name: "Roomify",
+      summary: "Subes un plano 2D y la IA te devuelve el espacio en 3D, con comparación antes y después.",
+    },
+    social: {
+      name: "SocialMediaSite",
+      summary: "Red social con seguidores, publicaciones y notificaciones en tiempo real.",
+    },
+    mensajes: {
+      name: "Message App",
+      summary: "Chats directos y grupos, con imágenes, amigos y contador de no leídos.",
+    },
+    elecciones: {
+      name: "Elecciones HN",
+      summary:
+        "Votación de práctica sobre Honduras 2025: cuentas, planillas, estadísticas y panel de administración.",
+    },
+    flota: {
+      name: "Vehicle Tracker",
+      summary: "Panel para seguir una flota de vehículos en el mapa.",
+    },
+    academico: {
+      name: "Portal académico",
+      summary: "Un solo lugar para la dirección, los docentes y las familias de una academia.",
+    },
+  },
+  about: {
+    title: "Sobre mí",
+    paragraphs: [
+      "Estoy en tercer año de Ingeniería en Informática en CEUTEC, con beca. Aprendo construyendo: cada proyecto de esta página me enseñó algo que no sabía hacer.",
+      "También doy soporte técnico y trabajo con SQL en sistemas de punto de venta. Quiero hacer mi carrera en el desarrollo de software.",
+    ],
+    languages: ["Español nativo", "Inglés avanzado"],
+  },
+  stack: {
+    title: "Stack tecnológico",
+    groups: {
+      interface: "Interfaz",
+      server: "Servidor",
+      data: "Datos",
+      tools: "Herramientas",
+      basics: "Nivel básico",
+    },
+  },
+  workStyle: {
+    title: "Cómo trabajo",
+    items: [
+      { title: "Responsabilidad", text: "Cumplo cada tarea en orden y forma." },
+      { title: "Aprendizaje rápido", text: "Me adapto a entornos nuevos en poco tiempo." },
+      { title: "Proactividad", text: "Mantengo orden en mis proyectos y me ofrezco a ayudar." },
+      { title: "Resolución de problemas", text: "Busco una solución efectiva y la aplico pronto." },
+      { title: "Pensamiento lógico", text: "Analizo cada situación sin apresurarme." },
+      { title: "Calma bajo presión", text: "Mantengo la compostura y cuido el resultado." },
+      { title: "Comunicación clara", text: "Me expreso según la situación y el contexto." },
+    ],
+  },
+  contact: {
+    title: "Contacto",
+    labels: { github: "GitHub", email: "Correo", linkedin: "LinkedIn" },
+    comingSoon: "Próximamente",
+  },
+  ui: {
+    switchLanguage: "Switch to English",
+    showPlan: "Ver plano",
+    showModel: "Ver en 3D",
+    planNavigation: "Secciones en el plano",
+    houseNavigation: "Cuartos de la casa",
+    underConstruction: "En construcción",
+    technologies: "Tecnologías",
+    languages: "Idiomas",
+    viewCode: "Ver código",
+    viewDemo: "Ver demo",
+  },
+};
