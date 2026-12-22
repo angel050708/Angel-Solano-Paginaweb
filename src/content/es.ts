@@ -63,6 +63,11 @@ export const es: Content = {
     ],
   },
   projects: {
+    tienda: {
+      name: "Sport ESNTLS",
+      summary:
+        "Tienda en línea para un negocio de ropa deportiva, con carrito y pedidos por WhatsApp. Su panel de administración maneja productos, inventario y pedidos.",
+    },
     roomify: {
       name: "Roomify",
       summary: "Subes un plano 2D y la IA te devuelve el espacio en 3D, con comparación antes y después.",
@@ -70,10 +75,6 @@ export const es: Content = {
     social: {
       name: "SocialMediaSite",
       summary: "Red social con seguidores, publicaciones y notificaciones en tiempo real.",
-    },
-    mensajes: {
-      name: "Message App",
-      summary: "Chats directos y grupos, con imágenes, amigos y contador de no leídos.",
     },
     elecciones: {
       name: "Elecciones HN",
@@ -132,6 +133,6 @@ export const es: Content = {
     technologies: "Tecnologías",
     languages: "Idiomas",
     viewCode: "Ver código",
-    viewDemo: "Ver demo",
+    viewDemo: "Ver sitio",
   },
 };

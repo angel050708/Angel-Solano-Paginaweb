@@ -3,7 +3,7 @@ import { palette } from "../palette";
 import { SurfaceKind } from "./inkWorld";
 import { outlineOf, paint, type Model } from "./modelBuilder";
 
-/** Figuras planas recortadas (corazón y globo de chat) que no salen de primitivas. */
+/** Figuras planas recortadas (corazón, globo y visto bueno) que no salen de primitivas. */
 
 const DRAWN_LAST = { turn: 0.8 };
 const CURVE_SEGMENTS = 8;
@@ -23,6 +23,19 @@ export function buildHeart(size: number): Model {
   shape.bezierCurveTo(...at(0.14, 0.58), ...at(0.55, 0.52), ...at(0.55, 0.22));
   shape.bezierCurveTo(...at(0.55, -0.02), ...at(0.25, -0.25), ...at(0, -0.5));
   return cutOut(shape, size * 0.32, palette.orange);
+}
+
+export function buildCheck(size: number, color: string): Model {
+  const shape = new Shape();
+  const at = (x: number, y: number) => [x * size, y * size] as const;
+  shape.moveTo(...at(-0.5, 0.02));
+  shape.lineTo(...at(-0.32, 0.2));
+  shape.lineTo(...at(-0.12, 0));
+  shape.lineTo(...at(0.34, 0.46));
+  shape.lineTo(...at(0.52, 0.28));
+  shape.lineTo(...at(-0.12, -0.36));
+  shape.closePath();
+  return cutOut(shape, 0.04, color);
 }
 
 type BubbleShape = { width: number; height: number; color: string; tailSide: -1 | 1 };

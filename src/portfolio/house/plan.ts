@@ -53,7 +53,7 @@ export const WHOLE_PLAN: Rect = {
 export const rooms: Room[] = [
   { id: "roomify", bounds: { x0: 0, z0: -0.6, x1: 5, z1: 4 }, floor: "#FFD15C" },
   { id: "social", bounds: { x0: 5, z0: 0, x1: 9.4, z1: 4 }, floor: "#FF8D3C" },
-  { id: "mensajes", bounds: { x0: 9.4, z0: 0, x1: 13.2, z1: 4 }, floor: "#2A9C98" },
+  { id: "tienda", bounds: { x0: 9.4, z0: 0, x1: 13.2, z1: 4 }, floor: "#2A9C98" },
   { id: "elecciones", bounds: { x0: 9, z0: 4, x1: 13.2, z1: 8 }, floor: "#9ED8CE" },
   { id: "flota", bounds: { x0: 13.2, z0: 4, x1: 18, z1: 8.6 }, floor: "#C3CEC9", underConstruction: true },
   { id: "academico", bounds: { x0: 13.2, z0: 0, x1: 18, z1: 4 }, floor: "#D3DCD7", underConstruction: true },

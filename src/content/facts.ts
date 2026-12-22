@@ -22,7 +22,7 @@ export const contactLinks: Record<ContactId, ContactLink | null> = {
   linkedin: null,
 };
 
-export type ProjectId = "roomify" | "social" | "mensajes" | "elecciones" | "flota" | "academico";
+export type ProjectId = "tienda" | "social" | "roomify" | "elecciones" | "flota" | "academico";
 
 export type ProjectFacts = {
   id: ProjectId;
@@ -35,9 +35,9 @@ export type ProjectFacts = {
 /** En el orden en que se visitan los cuartos. */
 export const projects: ProjectFacts[] = [
   {
-    id: "roomify",
-    stack: ["React Router", "TypeScript", "Tailwind", "Puter"],
-    repo: "https://github.com/angel050708/AppArquitectura",
+    id: "tienda",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind"],
+    demo: "https://sport-esntls.207-244-239-52.sslip.io",
   },
   {
     id: "social",
@@ -45,9 +45,9 @@ export const projects: ProjectFacts[] = [
     repo: "https://github.com/angel050708/SocialMediaSite",
   },
   {
-    id: "mensajes",
-    stack: ["React", "Express", "PostgreSQL", "JWT"],
-    repo: "https://github.com/angel050708/Message-App-Angel",
+    id: "roomify",
+    stack: ["React Router", "TypeScript", "Tailwind", "Puter"],
+    repo: "https://github.com/angel050708/AppArquitectura",
   },
   {
     id: "elecciones",

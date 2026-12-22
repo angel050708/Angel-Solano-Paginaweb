@@ -35,7 +35,7 @@ Objeto: un sable de doble hoja, en 3D. Es la única luz de la página: lo que no
 Objeto: la casa-taller de Angel dibujada como plano. Sale de Roomify, su app que convierte planos en 3D.
 
 - Entrada: hoja en blanco; las líneas del plano se dibujan solas y el nombre queda acotado como una medida más.
-- Scroll: la cámara pasa de planta a isométrica y las paredes se levantan. Luego recorre cuarto por cuarto; cada uno es un proyecto con muebles que lo cuentan (urna para Elecciones, autos en el garaje para Vehicle Tracker, pupitres para el Portal académico, burbujas para Message App, muro de fotos para la red social, mesa de dibujo para Roomify).
+- Scroll: la cámara pasa de planta a isométrica y las paredes se levantan. Luego recorre cuarto por cuarto; cada uno es un proyecto con muebles que lo cuentan (urna para Elecciones, autos en el garaje para Vehicle Tracker, pupitres para el Portal académico, perchero y mostrador para la tienda Sport ESNTLS, muro de fotos para la red social, mesa de dibujo para Roomify).
 - Los proyectos en construcción se quedan a medio levantar: líneas punteadas y andamios.
 - Interacción: pasar por un cuarto lo enciende; clic lleva a él. Botón para volver a verlo como plano 2D.
 - Cierre: anochece mientras se avanza; al final las ventanas brillan y en el estudio queda encendido un sable colgado en la pared, junto al contacto.

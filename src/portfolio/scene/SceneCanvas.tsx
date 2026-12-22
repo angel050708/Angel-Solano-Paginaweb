@@ -20,12 +20,12 @@ import { createInkWorld, disposeInkWorld } from "./inkWorld";
 import { buildLineGeometry } from "./modelBuilder";
 import { OverlayProjector } from "./overlay";
 import type { OverlayElements } from "./overlayElements";
-import { ChatBubbles } from "./rooms/ChatBubbles";
 import { ClassroomLesson } from "./rooms/ClassroomLesson";
 import { FallingBallot } from "./rooms/FallingBallot";
 import { FleetCars } from "./rooms/FleetCars";
 import { RoomifyModel } from "./rooms/RoomifyModel";
 import { SocialReactions } from "./rooms/SocialReactions";
+import { StoreOrder } from "./rooms/StoreOrder";
 import { WallSaber } from "./rooms/WallSaber";
 import { SceneContext, useSceneKit, type SceneKit } from "./SceneContext";
 
@@ -92,7 +92,7 @@ function HouseScene({ journey, overlay, onReady }: Omit<SceneCanvasProps, "onFai
       <Lettering />
       <RoomifyModel />
       <SocialReactions />
-      <ChatBubbles />
+      <StoreOrder />
       <FallingBallot />
       <FleetCars />
       <ClassroomLesson />

@@ -15,16 +15,6 @@ function table(width: number, height: number, depth: number, color: string): Par
   return [...legs, box([0, height - 0.07, 0], [width, 0.07, depth], color)];
 }
 
-function armchair(color: string, cushion: string): Part[] {
-  return [
-    box([0, 0.08, 0], [0.95, 0.26, 0.9], color),
-    box([0, 0.34, 0.06], [0.62, 0.12, 0.7], cushion),
-    box([0, 0.08, -0.42], [0.95, 0.82, 0.2], color),
-    box([-0.42, 0.34, 0.06], [0.16, 0.24, 0.76], color),
-    box([0.42, 0.34, 0.06], [0.16, 0.24, 0.76], color),
-  ];
-}
-
 function plant(scale = 1): Part[] {
   return [
     cylinder([0, 0, 0], [0.34 * scale, 0.32 * scale, 0.34 * scale], orangeDeep),
@@ -121,20 +111,87 @@ const social: Part[] = [
   ...place(plant(0.95), [5.55, 0, 0.6]),
 ];
 
-export const CHAT_LEFT: Point = [10.45, 2];
-export const CHAT_RIGHT: Point = [12.25, 2];
+/** Camiseta con el origen en el ruedo, de frente a +z. */
+export function tee(color: string, scale = 1): Part[] {
+  const s = (value: number) => value * scale;
+  return [
+    box([0, 0, 0], [s(0.46), s(0.62), s(0.2)], color),
+    box([s(-0.31), s(0.36), 0], [s(0.18), s(0.24), s(0.18)], color),
+    box([s(0.31), s(0.36), 0], [s(0.18), s(0.24), s(0.18)], color),
+  ];
+}
 
-const mensajes: Part[] = [
-  cylinder([11.35, 0.02, 2], [2.9, 0.02, 2.9], "#7FCBC2"),
-  ...place(armchair(orange, "#FFB57D"), [CHAT_LEFT[0], 0, CHAT_LEFT[1]], 78),
-  ...place(armchair(butter, plaster), [CHAT_RIGHT[0], 0, CHAT_RIGHT[1]], -78),
-  cylinder([11.35, 0, 2.1], [0.1, 0.4, 0.1], ink, { outlined: false }),
-  cylinder([11.35, 0.4, 2.1], [0.6, 0.06, 0.6], plaster),
-  cylinder([11.28, 0.46, 2.05], [0.13, 0.13, 0.13], orange, { outlined: false }),
-  cylinder([12.7, 0, 0.55], [0.3, 0.04, 0.3], ink),
-  cylinder([12.7, 0.04, 0.55], [0.05, 1.3, 0.05], ink, { outlined: false }),
-  cone([12.7, 1.25, 0.55], [0.55, 0.36, 0.55], butter, { glows: true }),
-  ...place(plant(0.9), [9.95, 0, 0.55]),
+function mannequin(): Part[] {
+  return [
+    cylinder([0, 0, 0], [1.15, 0.16, 1.15], butter),
+    cylinder([0, 0.16, 0], [0.07, 0.5, 0.07], ink, { outlined: false }),
+    ...place(tee(orange, 1.15), [0, 0.6, 0]),
+    box([0, 0.86, 0.12], [0.34, 0.09, 0.02], plaster, { outlined: false }),
+    cylinder([0, 1.31, 0], [0.15, 0.12, 0.15], plaster),
+  ];
+}
+
+const RAIL_HEIGHT = 1.32;
+const GARMENTS = [orange, plaster, ink, butter, poolLight, orange, plaster, inkSoft];
+
+/** Perchero contra la pared del fondo: las prendas cuelgan de canto. */
+const clothesRack: Part[] = [
+  box([10.25, 0, 0.55], [0.06, RAIL_HEIGHT, 0.06], ink, { outlined: false }),
+  box([12.75, 0, 0.55], [0.06, RAIL_HEIGHT, 0.06], ink, { outlined: false }),
+  box([10.25, 0, 0.55], [0.08, 0.05, 0.6], ink, { outlined: false }),
+  box([12.75, 0, 0.55], [0.08, 0.05, 0.6], ink, { outlined: false }),
+  box([11.5, RAIL_HEIGHT, 0.55], [2.56, 0.05, 0.06], ink, { outlined: false }),
+  ...GARMENTS.flatMap((color, index) => {
+    const x = 10.52 + index * 0.28;
+    return [
+      box([x, 0.52, 0.55], [0.1, 0.72, 0.42], color),
+      box([x, 1, 0.55], [0.11, 0.22, 0.62], color),
+    ];
+  }),
+];
+
+function kettlebell(color: string): Part[] {
+  return [
+    ball([0, 0, 0], [0.26, 0.24, 0.26], color, { outlined: false }),
+    box([0, 0.22, 0], [0.18, 0.05, 0.05], ink, { outlined: false }),
+  ];
+}
+
+const weightShelf: Part[] = [
+  box([9.82, 0, 1.75], [0.46, 0.46, 1.3], plaster),
+  ...place(kettlebell(orange), [9.82, 0.46, 1.32]),
+  ...place(kettlebell(inkSoft), [9.82, 0.46, 1.74]),
+  ...place(kettlebell(butter), [9.82, 0.46, 2.16]),
+];
+
+const COUNTER_TOP = 0.82;
+export const SHOPPING_BAG_AT: Part["at"] = [11.78, COUNTER_TOP, 2.2];
+export const SHOPPING_BAG_HEIGHT = 0.42;
+export const LAPTOP_AT: Part["at"] = [12.42, COUNTER_TOP, 2.2];
+export const LAPTOP_TURN = 34;
+
+const shoppingBag: Part[] = [
+  box([0, 0, 0], [0.38, SHOPPING_BAG_HEIGHT, 0.22], orange),
+  box([-0.09, SHOPPING_BAG_HEIGHT, 0], [0.03, 0.12, 0.03], ink, { outlined: false }),
+  box([0.09, SHOPPING_BAG_HEIGHT, 0], [0.03, 0.12, 0.03], ink, { outlined: false }),
+  box([0, SHOPPING_BAG_HEIGHT + 0.12, 0], [0.21, 0.03, 0.03], ink, { outlined: false }),
+];
+
+/** El panel de administración: la escena dibuja las barras en su pantalla. */
+const laptop: Part[] = [
+  box([0, 0, 0.04], [0.58, 0.03, 0.36], concrete),
+  box([0, 0.03, -0.16], [0.58, 0.4, 0.03], ink),
+  box([0, 0.06, -0.142], [0.52, 0.34, 0.01], paper, { outlined: false, glows: true }),
+];
+
+const tienda: Part[] = [
+  ...clothesRack,
+  ...weightShelf,
+  ...place(mannequin(), [10.75, 0, 2.55], 34),
+  box([12.1, 0, 2.2], [1.36, COUNTER_TOP - 0.06, 0.62], inkSoft),
+  box([12.1, COUNTER_TOP - 0.06, 2.2], [1.46, 0.06, 0.72], plaster),
+  ...place(shoppingBag, SHOPPING_BAG_AT, 20),
+  ...place(laptop, LAPTOP_AT, LAPTOP_TURN),
 ];
 
 export const BALLOT_BOX_AT: Part["at"] = [11.1, 0, 6.35];
@@ -302,7 +359,7 @@ const estudio: Part[] = [
 export const furniture: Record<RoomId, Part[]> = {
   roomify,
   social,
-  mensajes,
+  tienda,
   elecciones,
   flota,
   academico,

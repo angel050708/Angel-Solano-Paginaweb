@@ -75,9 +75,9 @@ const nightPlan: Shot = {
 
 const shots: Record<Exclude<StopId, "lamina" | "casa" | "noche">, Shot> = {
   servicios: { ...nightPlan, dense: false, azimuth: 32, elevation: 42, rise: 1, dusk: 0 },
-  roomify: roomShot("roomify", { azimuth: 38, elevation: 40, textSide: "left", dusk: 0 }),
+  tienda: roomShot("tienda", { azimuth: 34, elevation: 38, textSide: "left", dusk: 0 }),
   social: roomShot("social", { azimuth: -30, elevation: 41, textSide: "right", dusk: 0.08 }),
-  mensajes: roomShot("mensajes", { azimuth: 34, elevation: 38, textSide: "left", dusk: 0.25 }),
+  roomify: roomShot("roomify", { azimuth: 38, elevation: 40, textSide: "left", dusk: 0.25 }),
   elecciones: roomShot("elecciones", { azimuth: -34, elevation: 38, textSide: "right", dusk: 0.5 }),
   flota: roomShot("flota", { azimuth: 36, elevation: 44, textSide: "left", dusk: 0.78 }),
   academico: roomShot("academico", { azimuth: -32, elevation: 38, textSide: "right", dusk: 0.92 }),
