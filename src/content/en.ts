@@ -53,8 +53,10 @@ export const en: Content = {
       summary: "A dashboard for following a fleet of vehicles on the map.",
     },
     academico: {
-      name: "Academic portal",
-      summary: "One place for the administrators, teachers and families of an academy.",
+      name: "Guerrero Academy",
+      status: "Portal under construction",
+      summary:
+        "An academy's website, already live, and its academic portal: one place for administrators, teachers and families.",
     },
   },
   about: {

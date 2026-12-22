@@ -10,7 +10,8 @@ export type Content = {
   intro: string;
   description: string;
   services: { title: string; items: TitledText[] };
-  projects: Record<ProjectId, { name: string; summary: string }>;
+  /** `status` aclara qué parte sigue en obra cuando no es el proyecto entero. */
+  projects: Record<ProjectId, { name: string; summary: string; status?: string }>;
   about: { title: string; paragraphs: string[]; languages: string[] };
   stack: { title: string; navLabel: string };
   workStyle: { title: string; items: TitledText[] };
@@ -86,8 +87,10 @@ export const es: Content = {
       summary: "Panel para seguir una flota de vehículos en el mapa.",
     },
     academico: {
-      name: "Portal académico",
-      summary: "Un solo lugar para la dirección, los docentes y las familias de una academia.",
+      name: "Guerrero Academy",
+      status: "Portal en construcción",
+      summary:
+        "La página web de una academia, ya publicada, y su portal académico: un solo lugar para la dirección, los docentes y las familias.",
     },
   },
   about: {

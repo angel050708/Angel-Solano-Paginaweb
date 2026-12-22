@@ -64,6 +64,7 @@ export const projects: ProjectFacts[] = [
     id: "academico",
     stack: ["Next.js", "PostgreSQL", "Prisma", "Redis", "Docker"],
     underConstruction: true,
+    demo: "https://www.guerreroacademy.com/",
   },
 ];
 

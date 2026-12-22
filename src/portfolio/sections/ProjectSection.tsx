@@ -17,14 +17,14 @@ function figureView({ x0, z0, x1, z1 }: Rect): Rect {
 export function ProjectSection({ project, side, showDrawing }: ProjectSectionProps) {
   const { id, stack, underConstruction, repo, demo } = project;
   const { projects, ui } = useContent();
-  const { name, summary } = projects[id];
+  const { name, summary, status = ui.underConstruction } = projects[id];
   return (
     <section id={id} className={styles.stop} data-stop={id} data-side={side} tabIndex={-1}>
       <article className={styles.annotation} data-text>
         <h2 className={styles.title} data-leader>
           {name}
         </h2>
-        {underConstruction && <p className={styles.status}>{ui.underConstruction}</p>}
+        {underConstruction && <p className={styles.status}>{status}</p>}
         <p className={styles.summary}>{summary}</p>
         <ul className={styles.stack} aria-label={ui.technologies}>
           {stack.map((technology) => (
