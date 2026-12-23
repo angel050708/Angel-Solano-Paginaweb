@@ -1,7 +1,7 @@
 import type { Technology } from "./facts";
 
 /**
- * Trazos de 24x24 de Simple Icons (CC0), salvo SQL Server, que es un cilindro genérico de base de datos.
+ * Trazos de 24x24 de Simple Icons (CC0), salvo SQL Server (cilindro de base de datos) y LightGBM (árbol de decisión), que son genéricos.
  * Los colores de marca más claros están oscurecidos para que se distingan sobre la etiqueta.
  */
 export const techIcons: Record<Technology, { path: string; color: string }> = {
@@ -100,5 +100,17 @@ export const techIcons: Record<Technology, { path: string; color: string }> = {
   "SQL Server": {
     color: "#CC2927",
     path: "M12 1C6.5 1 2 2.8 2 5v14c0 2.2 4.5 4 10 4s10-1.8 10-4V5c0-2.2-4.5-4-10-4Zm8 18c0 .7-3 2-8 2s-8-1.3-8-2v-2.8c1.9.9 4.7 1.4 8 1.4s6.1-.5 8-1.4V19Zm0-5.6c0 .7-3 2-8 2s-8-1.3-8-2v-2.8c1.9.9 4.7 1.4 8 1.4s6.1-.5 8-1.4v2.8ZM12 9.8c-5 0-8-1.3-8-2V7.6C5.900 8.500 8.700 9 12 9s6.100-.5 8-1.400v.2c0 .700-3 2-8 2Z",
+  },
+  FastAPI: {
+    color: "#00857A",
+    path: "M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896",
+  },
+  NumPy: {
+    color: "#013243",
+    path: "M10.315 4.876L6.3048 2.8517l-4.401 2.1965 4.1186 2.0683zm1.8381.9277l4.2045 2.1223-4.3622 2.1906-4.125-2.0718zm5.6153-2.9213l4.3193 2.1658-3.863 1.9402-4.2131-2.1252zm-1.859-.9329L12.021 0 8.1742 1.9193l4.0068 2.0208zm-3.0401 16.7443V24l4.7107-2.3507-.0053-5.3085zm4.7037-4.2057l-.0052-5.2528-4.6985 2.3356v5.2546zm5.6553-.9845v5.327l-4.0178 2.0052-.0029-5.3028zm0-1.8626V6.4214l-4.0253 2.001.0034 5.2633zM11.2062 11.571L8.0333 9.9756v6.895s-3.8804-8.2564-4.2399-8.998c-.0463-.0957-.2371-.2007-.2858-.2262C2.8118 7.2812.773 6.2485.773 6.2485V18.43l2.8204 1.5076v-6.3674s3.8392 7.3775 3.878 7.458c.0389.0807.4245.8582.8362 1.1314.5485.363 2.8992 1.7766 2.8992 1.7766z",
+  },
+  LightGBM: {
+    color: "#3E8E41",
+    path: "M9 1h6v5h-2v3h7v5h2v5h-6v-5h2v-3H6v3h2v5H2v-5h2V9h7V6H9zM2 21h6v2H2zM16 21h6v2h-6z",
   },
 };

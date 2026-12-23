@@ -43,10 +43,10 @@ export const en: Content = {
       name: "SocialMediaSite",
       summary: "A social network with followers, posts and real-time notifications.",
     },
-    elecciones: {
-      name: "Elecciones HN",
+    linea: {
+      name: "Línea Justa",
       summary:
-        "A practice voting site about Honduras 2025: accounts, ballots, statistics and an admin panel.",
+        "Projects NBA games with machine learning and statistics: it works out the probability and fair price of each play, and follows games live.",
     },
     flota: {
       name: "Vehicle Tracker",

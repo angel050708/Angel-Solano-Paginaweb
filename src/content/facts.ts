@@ -22,7 +22,7 @@ export const contactLinks: Record<ContactId, ContactLink | null> = {
   linkedin: null,
 };
 
-export type ProjectId = "tienda" | "social" | "roomify" | "elecciones" | "flota" | "academico";
+export type ProjectId = "tienda" | "social" | "roomify" | "linea" | "flota" | "academico";
 
 export type ProjectFacts = {
   id: ProjectId;
@@ -37,7 +37,7 @@ export const projects: ProjectFacts[] = [
   {
     id: "tienda",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind"],
-    demo: "https://sport-esntls.207-244-239-52.sslip.io",
+    demo: "https://sportesntls.com/",
   },
   {
     id: "social",
@@ -50,9 +50,10 @@ export const projects: ProjectFacts[] = [
     repo: "https://github.com/angel050708/AppArquitectura",
   },
   {
-    id: "elecciones",
-    stack: ["PHP", "MySQL"],
-    repo: "https://github.com/angel050708/Pagina-Web-EleccionesHN",
+    id: "linea",
+    stack: ["Python", "LightGBM", "FastAPI", "PostgreSQL", "Next.js"],
+    demo: "https://linea-justa-demo.207-244-239-52.sslip.io/",
+    repo: "https://github.com/angel050708/linea-justa",
   },
   {
     id: "flota",
@@ -82,12 +83,15 @@ export const technologies = [
   "Express",
   "NestJS",
   "PHP",
+  "FastAPI",
   "PostgreSQL",
   "MySQL",
   "SQL Server",
   "SQLite",
   "Prisma",
   "Python",
+  "NumPy",
+  "LightGBM",
   "C++",
   "Flutter",
   "Git",

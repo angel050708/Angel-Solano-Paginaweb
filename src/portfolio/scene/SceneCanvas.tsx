@@ -21,7 +21,7 @@ import { buildLineGeometry } from "./modelBuilder";
 import { OverlayProjector } from "./overlay";
 import type { OverlayElements } from "./overlayElements";
 import { ClassroomLesson } from "./rooms/ClassroomLesson";
-import { FallingBallot } from "./rooms/FallingBallot";
+import { FairLineShot } from "./rooms/FairLineShot";
 import { FleetCars } from "./rooms/FleetCars";
 import { RoomifyModel } from "./rooms/RoomifyModel";
 import { SocialReactions } from "./rooms/SocialReactions";
@@ -93,7 +93,7 @@ function HouseScene({ journey, overlay, onReady }: Omit<SceneCanvasProps, "onFai
       <RoomifyModel />
       <SocialReactions />
       <StoreOrder />
-      <FallingBallot />
+      <FairLineShot />
       <FleetCars />
       <ClassroomLesson />
       <WallSaber />

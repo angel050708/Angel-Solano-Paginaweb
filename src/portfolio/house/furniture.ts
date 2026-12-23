@@ -194,34 +194,68 @@ const tienda: Part[] = [
   ...place(laptop, LAPTOP_AT, LAPTOP_TURN),
 ];
 
-export const BALLOT_BOX_AT: Part["at"] = [11.1, 0, 6.35];
-export const BALLOT_BOX_TOP = 1.02;
+/** Aro de Línea Justa: por su centro cae el tiro. */
+export const RIM_AT: Part["at"] = [10.35, 1.3, 4.78];
+const RIM_RADIUS = 0.25;
+const COURT_LINE = 0.05;
 
-function votingBooth(curtain: string): Part[] {
-  return [
-    box([-0.42, 0, 0], [0.06, 1.55, 0.72], plaster),
-    box([0.42, 0, 0], [0.06, 1.55, 0.72], plaster),
-    box([0, 0, -0.33], [0.78, 1.55, 0.06], plaster),
-    box([0, 0.72, -0.1], [0.78, 0.05, 0.4], paper),
-    box([0, 1.36, 0.33], [0.9, 0.1, 0.06], ink),
-    box([-0.2, 0.42, 0.33], [0.38, 0.94, 0.05], curtain),
-  ];
+/** Anillo hecho de tramos rectos, con las mismas cajas que todo lo demás. */
+function ringOf(radius: number, segments: number, segment: (length: number) => Part): Part[] {
+  const step = 360 / segments;
+  const length = 2 * radius * Math.sin(Math.PI / segments) + 0.03;
+  return Array.from({ length: segments }, (_, index) => {
+    const degrees = step * (index + 0.5);
+    const angle = (degrees * Math.PI) / 180;
+    return place([segment(length)], [Math.cos(angle) * radius, 0, Math.sin(angle) * radius], 90 - degrees);
+  }).flat();
 }
 
-const elecciones: Part[] = [
-  ...place(votingBooth(orange), [9.75, 0, 4.66]),
-  ...place(votingBooth(pool), [10.72, 0, 4.66]),
-  ...place(votingBooth(orange), [11.69, 0, 4.66]),
-  box([BALLOT_BOX_AT[0], 0, BALLOT_BOX_AT[2]], [1.35, 0.22, 1.2], inkSoft),
-  box([BALLOT_BOX_AT[0], 0.22, BALLOT_BOX_AT[2]], [0.95, 0.72, 0.8], pool),
-  box([BALLOT_BOX_AT[0], 0.94, BALLOT_BOX_AT[2]], [1.05, 0.08, 0.9], plaster),
-  box([BALLOT_BOX_AT[0], BALLOT_BOX_TOP, BALLOT_BOX_AT[2]], [0.6, 0.012, 0.1], ink, { outlined: false }),
-  box([BALLOT_BOX_AT[0], 0.4, BALLOT_BOX_AT[2] + 0.41], [0.46, 0.34, 0.02], plaster),
-  box([BALLOT_BOX_AT[0], 0.55, BALLOT_BOX_AT[2] + 0.43], [0.26, 0.05, 0.02], orange, { outlined: false }),
-  ...place(table(0.7, 0.62, 1.1, plaster), [12.7, 0, 6.4]),
-  box([12.7, 0.62, 6.2], [0.34, 0.12, 0.44], paper),
-  box([12.7, 0.62, 6.72], [0.34, 0.06, 0.44], butter),
+const courtLine = (x: number, z: number, width: number, depth: number) =>
+  box([x, 0.03, z], [width, 0.012, depth], plaster, { outlined: false });
+
+const court: Part[] = [
+  cylinder([RIM_AT[0], 0, 6.05], [1.12, 0.015, 1.12], poolLight),
+  box([RIM_AT[0], 0.01, 5.1], [1.15, 0.02, 1.9], pool),
+  courtLine(RIM_AT[0] - 0.575, 5.1, COURT_LINE, 1.9),
+  courtLine(RIM_AT[0] + 0.575, 5.1, COURT_LINE, 1.9),
+  courtLine(RIM_AT[0], 6.05, 1.2, COURT_LINE),
 ];
+
+const hoop: Part[] = [
+  box([RIM_AT[0], 0, 4.3], [0.12, 1.4, 0.12], ink, { outlined: false }),
+  box([RIM_AT[0], 1.18, 4.42], [1.15, 0.8, 0.06], plaster),
+  box([RIM_AT[0], 1.34, 4.46], [0.46, 0.04, 0.02], orange, { outlined: false }),
+  box([RIM_AT[0], 1.7, 4.46], [0.46, 0.04, 0.02], orange, { outlined: false }),
+  box([RIM_AT[0] - 0.21, 1.34, 4.46], [0.04, 0.4, 0.02], orange, { outlined: false }),
+  box([RIM_AT[0] + 0.21, 1.34, 4.46], [0.04, 0.4, 0.02], orange, { outlined: false }),
+  ...place(ringOf(RIM_RADIUS, 12, (length) => box([0, 0, 0], [length, 0.05, 0.05], orangeDeep, { outlined: false })), RIM_AT),
+  ...place(ringOf(RIM_RADIUS * 0.82, 10, () => box([0, 0, 0], [0.025, 0.3, 0.025], plaster, { outlined: false })), [
+    RIM_AT[0],
+    RIM_AT[1] - 0.3,
+    RIM_AT[2],
+  ]),
+];
+
+/** Base de la distribución de probabilidad. "La línea" separa lo que falla de lo que sale. */
+export const CHART_AT: Part["at"] = [12.05, 0.36, 6.35];
+export const CHART_WIDTH = 1.9;
+/** Barras que quedan antes de la línea. */
+export const BARS_BEFORE_LINE = 5;
+export const BAR_STEP = 0.2;
+
+const chart: Part[] = [
+  box([CHART_AT[0], 0, CHART_AT[2]], [CHART_WIDTH + 0.12, CHART_AT[1], 0.62], inkSoft),
+  box(
+    [CHART_AT[0] - CHART_WIDTH / 2 + 0.05 + BARS_BEFORE_LINE * BAR_STEP, CHART_AT[1], CHART_AT[2]],
+    [0.035, 1.22, 0.56],
+    orange,
+    { glows: true },
+  ),
+];
+
+const spareBall = (x: number, z: number): Part => ball([x, 0, z], [0.3, 0.3, 0.3], orangeDeep, { outlined: false });
+
+const linea: Part[] = [...court, ...hoop, ...chart, spareBall(9.5, 5.5), spareBall(9.62, 5.95)];
 
 /** Calles del mapa de la flota: los autos las recorren por el centro. */
 export const ROUTE: Point[] = [
@@ -360,7 +394,7 @@ export const furniture: Record<RoomId, Part[]> = {
   roomify,
   social,
   tienda,
-  elecciones,
+  linea,
   flota,
   academico,
   patio,

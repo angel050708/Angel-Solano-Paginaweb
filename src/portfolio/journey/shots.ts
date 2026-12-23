@@ -78,7 +78,7 @@ const shots: Record<Exclude<StopId, "lamina" | "casa" | "noche">, Shot> = {
   tienda: roomShot("tienda", { azimuth: 34, elevation: 38, textSide: "left", dusk: 0 }),
   social: roomShot("social", { azimuth: -30, elevation: 41, textSide: "right", dusk: 0.08 }),
   roomify: roomShot("roomify", { azimuth: 38, elevation: 40, textSide: "left", dusk: 0.25 }),
-  elecciones: roomShot("elecciones", { azimuth: -34, elevation: 38, textSide: "right", dusk: 0.5 }),
+  linea: roomShot("linea", { azimuth: -34, elevation: 38, textSide: "right", dusk: 0.5 }),
   flota: roomShot("flota", { azimuth: 36, elevation: 44, textSide: "left", dusk: 0.78 }),
   academico: roomShot("academico", { azimuth: -32, elevation: 38, textSide: "right", dusk: 0.92 }),
   patio: roomShot("patio", { azimuth: 34, elevation: 40, textSide: "left", dusk: 1 }),

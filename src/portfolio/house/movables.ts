@@ -1,6 +1,6 @@
 import { palette } from "../palette";
-import { MAP_TOP, SCALE_MODEL_AT } from "./furniture";
-import { box, place, type Part } from "./parts";
+import { BAR_STEP, BARS_BEFORE_LINE, CHART_AT, CHART_WIDTH, MAP_TOP, SCALE_MODEL_AT } from "./furniture";
+import { ball, box, cylinder, place, type Part } from "./parts";
 import type { RoomId } from "./plan";
 
 /** Piezas que se mueven en 3D. Viven aquí para que el plano SVG también las dibuje, quietas. */
@@ -44,9 +44,40 @@ export function car(color: string): Part[] {
   ];
 }
 
+export const BASKETBALL: Part[] = [
+  ball([0, 0, 0], [0.32, 0.32, 0.32], palette.orange, { outlined: false }),
+  cylinder([0, 0.15, 0], [0.33, 0.02, 0.33], palette.ink, { outlined: false }),
+];
+
+type ProbabilityBar = { before: number; after: number; passesLine: boolean };
+
+/** Alturas de la distribución antes y después de un dato nuevo. */
+export const PROBABILITY_BARS: ProbabilityBar[] = [
+  [0.16, 0.1],
+  [0.4, 0.2],
+  [0.74, 0.38],
+  [0.95, 0.62],
+  [0.8, 0.86],
+  [0.56, 0.98],
+  [0.34, 0.76],
+  [0.2, 0.46],
+  [0.1, 0.24],
+].map(([before, after], index) => ({ before, after, passesLine: index >= BARS_BEFORE_LINE }));
+
+export const probabilityBar = ({ before, passesLine }: ProbabilityBar): Part[] => [
+  box([0, 0, 0], [0.15, before, 0.36], passesLine ? palette.butter : palette.pool, { glows: passesLine }),
+];
+
+export const barPosition = (index: number): Part["at"] => [
+  CHART_AT[0] - CHART_WIDTH / 2 + 0.05 + (index + 0.5) * BAR_STEP,
+  CHART_AT[1],
+  CHART_AT[2],
+];
+
 /** Posición de reposo de lo que se mueve, para la versión quieta. */
 export const parkedMovables: Partial<Record<RoomId, Part[]>> = {
   roomify: place([...scaleModelBase, ...scaleModelWalls], SCALE_MODEL_AT, SCALE_MODEL_TURN),
+  linea: PROBABILITY_BARS.flatMap((bar, index) => place(probabilityBar(bar), barPosition(index))),
   flota: [
     ...place(car(CAR_COLORS[0]), [15.2, MAP_TOP, 4.8]),
     ...place(car(CAR_COLORS[1]), [17.5, MAP_TOP, 7], 90),

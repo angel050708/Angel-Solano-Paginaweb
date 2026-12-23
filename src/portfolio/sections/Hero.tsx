@@ -48,7 +48,7 @@ const labelSpots: Record<(typeof rooms)[number]["id"], Point> = {
   roomify: [2.55, 0.42],
   social: [7.2, 1.25],
   tienda: [10.62, 3.5],
-  elecciones: [10.9, 7.4],
+  linea: [10.9, 7.4],
   flota: [15.6, 8.12],
   academico: [15.3, 0.95],
   patio: [1.25, 5.95],

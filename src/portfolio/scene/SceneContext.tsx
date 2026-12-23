@@ -38,7 +38,7 @@ export function useRoomFrame(room: RoomId, animate: RoomFrame) {
 
 const FLAT_ENOUGH = 0.55;
 
-/** Lo que flota (corazones, globos, papeleta) no pertenece al plano y se oculta cuando la casa es dibujo. */
+/** Lo que flota (corazones, globos, balón) no pertenece al plano y se oculta cuando la casa es dibujo. */
 export function Airborne({ children }: { children: ReactNode }) {
   const { director } = useSceneKit();
   const group = useRef<Group>(null);

@@ -11,7 +11,7 @@ const leaderTargets: Partial<Record<StopId, readonly [number, number, number]>> 
   roomify: [3.1, 1.25, 1.55],
   social: [8.3, 1.5, 0.45],
   tienda: [10.75, 1.1, 2.55],
-  elecciones: [11.4, 1, 6.6],
+  linea: [12.6, 0.9, 6.35],
   flota: [14.24, 0.76, 5.71],
   academico: [16.5, 1.3, 0.5],
   patio: [1.6, 0.12, 5.4],

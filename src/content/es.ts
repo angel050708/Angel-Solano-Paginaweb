@@ -77,10 +77,10 @@ export const es: Content = {
       name: "SocialMediaSite",
       summary: "Red social con seguidores, publicaciones y notificaciones en tiempo real.",
     },
-    elecciones: {
-      name: "Elecciones HN",
+    linea: {
+      name: "Línea Justa",
       summary:
-        "Votación de práctica sobre Honduras 2025: cuentas, planillas, estadísticas y panel de administración.",
+        "Proyecta partidos de la NBA con machine learning y estadística: calcula la probabilidad y el precio justo de cada jugada, y sigue los partidos en vivo.",
     },
     flota: {
       name: "Vehicle Tracker",
