@@ -67,30 +67,33 @@ export const es: Content = {
     tienda: {
       name: "Sport ESNTLS",
       summary:
-        "Tienda en línea para un negocio de ropa deportiva, con carrito y pedidos por WhatsApp. Su panel de administración maneja productos, inventario y pedidos.",
+        "Tienda en línea para un negocio de ropa deportiva. El cliente busca, filtra por talla o color y arma su carrito; el servidor recalcula los precios y el pedido se cierra por WhatsApp. Un panel con doble factor maneja productos, inventario y la carga desde Excel.",
     },
     roomify: {
       name: "Roomify",
-      summary: "Subes un plano 2D y la IA te devuelve el espacio en 3D, con comparación antes y después.",
+      summary:
+        "Convierte un plano 2D en una vista 3D fotorrealista con inteligencia artificial. Las instrucciones al modelo cuidan la geometría de paredes, puertas y muebles, y el resultado se compara con el original en un control deslizante. Todo queda guardado en la nube con Puter.",
     },
     social: {
       name: "SocialMediaSite",
-      summary: "Red social con seguidores, publicaciones y notificaciones en tiempo real.",
+      summary:
+        "Red social completa, desde el registro hasta las notificaciones. Las sesiones se guardan en PostgreSQL, las solicitudes de seguimiento se aceptan o se rechazan, y los avisos de me gusta y comentarios llegan al instante con Socket.IO, sin recargar la página.",
     },
     linea: {
       name: "Línea Justa",
       summary:
-        "Proyecta partidos de la NBA con machine learning y estadística: calcula la probabilidad y el precio justo de cada jugada, y sigue los partidos en vivo.",
+        "Proyecta partidos de la NBA con machine learning y estadística. Modelos LightGBM estiman los minutos y números de cada jugador, una distribución binomial negativa los convierte en probabilidades, y el precio justo combina el modelo con el mercado. También sigue los partidos en vivo.",
     },
     flota: {
       name: "Vehicle Tracker",
-      summary: "Panel para seguir una flota de vehículos en el mapa.",
+      summary:
+        "Muestra en un mapa dónde está cada vehículo y qué camino hizo. Los teléfonos envían su posición a una API, un motor de reglas la convierte en viajes, geocercas y alertas, y las pantallas se actualizan solas con Server-Sent Events. La demo usa vehículos simulados.",
     },
     academico: {
       name: "Guerrero Academy",
       status: "Portal en construcción",
       summary:
-        "La página web de una academia, ya publicada, y su portal académico: un solo lugar para la dirección, los docentes y las familias.",
+        "Página web ya publicada y portal académico en desarrollo para una academia de San Pedro Sula. El portal separa a dirección, docentes y familias por roles, refuerza los permisos desde la base de datos y procesa tareas en segundo plano.",
     },
   },
   about: {

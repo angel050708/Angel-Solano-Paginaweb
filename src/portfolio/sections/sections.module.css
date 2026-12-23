@@ -291,15 +291,11 @@
     justify-content: flex-start;
     width: auto;
     margin-inline: 22px;
-    padding-top: 57svh;
+    padding-top: 48svh;
   }
 
   .stop[data-side][data-dense] .annotation {
     padding-top: 29svh;
-  }
-
-  .stop:is([data-stop="servicios"], [data-stop="patio"], [data-stop="academico"]) .annotation {
-    padding-top: 51svh;
   }
 
   .services {
@@ -472,9 +468,25 @@
 
 /* Teléfonos bajos: el texto largo necesita un punto menos para caber entero. */
 @media (max-aspect-ratio: 1/1) and (max-height: 700px) {
-  .stop:is([data-stop="patio"], [data-stop="academico"]) .summary {
+  .summary {
     margin-top: 9px;
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.32;
+  }
+
+  .stack {
+    margin-top: 9px;
+    font-size: 15px;
+  }
+
+  .links {
+    margin-top: 12px;
+  }
+}
+
+/* Laptops bajas: a la derecha, un título de dos renglones subiría hasta los controles fijos. */
+@media (min-aspect-ratio: 1/1) and (max-height: 720px) {
+  .stop[data-side="right"] .annotation {
+    padding-top: 72px;
   }
 }

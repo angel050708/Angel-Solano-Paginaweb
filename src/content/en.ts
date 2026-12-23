@@ -33,30 +33,33 @@ export const en: Content = {
     tienda: {
       name: "Sport ESNTLS",
       summary:
-        "An online store for a sportswear business, with a cart and orders over WhatsApp. Its admin panel manages products, inventory and orders.",
+        "An online store for a sportswear business. Customers search, filter by size or color and fill a cart; the server recalculates prices and the order closes over WhatsApp. An admin panel with two-factor login handles products, inventory and Excel imports.",
     },
     roomify: {
       name: "Roomify",
-      summary: "Upload a 2D floor plan and AI returns the space in 3D, with a before and after comparison.",
+      summary:
+        "Turns a 2D floor plan into a photorealistic 3D view with artificial intelligence. The model's instructions protect the geometry of walls, doors and furniture, and a slider compares the result with the original. Everything is saved in the cloud with Puter.",
     },
     social: {
       name: "SocialMediaSite",
-      summary: "A social network with followers, posts and real-time notifications.",
+      summary:
+        "A complete social network, from sign-up to notifications. Sessions are stored in PostgreSQL, follow requests can be accepted or declined, and alerts for likes and comments arrive instantly through Socket.IO, without reloading the page.",
     },
     linea: {
       name: "Línea Justa",
       summary:
-        "Projects NBA games with machine learning and statistics: it works out the probability and fair price of each play, and follows games live.",
+        "Projects NBA games with machine learning and statistics. LightGBM models estimate each player's minutes and numbers, a negative binomial distribution turns them into probabilities, and the fair price blends the model with the market. It also follows games live.",
     },
     flota: {
       name: "Vehicle Tracker",
-      summary: "A dashboard for following a fleet of vehicles on the map.",
+      summary:
+        "Shows where each vehicle is on a map and the route it took. Phones send their position to an API, a rules engine turns it into trips, geofences and alerts, and screens update on their own through Server-Sent Events. The demo uses simulated vehicles.",
     },
     academico: {
       name: "Guerrero Academy",
       status: "Portal under construction",
       summary:
-        "An academy's website, already live, and its academic portal: one place for administrators, teachers and families.",
+        "A live website and an academic portal in development for an academy in San Pedro Sula. The portal separates administrators, teachers and families by role, reinforces permissions from the database and processes tasks in the background.",
     },
   },
   about: {

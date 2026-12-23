@@ -95,7 +95,7 @@ function freeRegion({ textSide: side, dense }: Shot, orientation: Orientation): 
     if (dense) return { centerX: 0.5, centerY: 0.2, width: 0.8, height: 0.13 };
     return side === "none"
       ? { centerX: 0.5, centerY: 0.5, width: 1.02, height: 0.8 }
-      : { centerX: 0.5, centerY: 0.31, width: 0.92, height: 0.42 };
+      : { centerX: 0.5, centerY: 0.29, width: 0.92, height: 0.36 };
   }
   if (side === "none") return { centerX: 0.5, centerY: 0.5, width: 0.94, height: 0.84 };
   return { centerX: side === "left" ? 0.695 : 0.305, centerY: 0.52, width: 0.52, height: 0.78 };

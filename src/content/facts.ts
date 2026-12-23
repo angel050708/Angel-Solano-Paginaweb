@@ -57,8 +57,8 @@ export const projects: ProjectFacts[] = [
   },
   {
     id: "flota",
-    stack: ["Next.js", "Redux Toolkit", "Leaflet", "Vitest"],
-    underConstruction: true,
+    stack: ["Next.js", "PostgreSQL", "Prisma", "MapLibre", "React Native"],
+    demo: "https://tracking.207-244-239-52.sslip.io/",
     repo: "https://github.com/angel050708/TRACKING-SITE",
   },
   {
